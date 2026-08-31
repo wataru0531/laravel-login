@@ -90,6 +90,8 @@
               class="block w-full pl-12 pr-12 py-3 border-2 border-gray-200 rounded-xl text-[#1a1a1a] focus:outline-none focus:border-[#1a1a1a] focus:ring-2 focus:ring-gray-100 text-lg font-light transition-all" 
               placeholder="パスワードを入力"
             >
+
+            <!-- ✅ パスワード表示/非表示の切り替えボタン -->
             <button  
               type="button" 
               id="toggle-password" 
@@ -154,16 +156,35 @@
   </main>
 
   <script>
-    // パスワード表示/非表示の切り替え
+    // <input 
+    //   type="password" 
+    //   name="password" 
+    //   id="password" 
+    //   class="block w-full pl-12 pr-12 py-3 border-2 border-gray-200 rounded-xl text-[#1a1a1a] focus:outline-none focus:border-[#1a1a1a] focus:ring-2 focus:ring-gray-100 text-lg font-light transition-all" 
+    //   placeholder="パスワードを入力"
+    // >
+
+    // <!-- ✅ パスワード表示/非表示の切り替えボタン -->
+    // <button  
+    //   type="button" 
+    //   id="toggle-password" 
+    //   class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
+    // >
+    //   <i class="fa-regular fa-eye" id="eye-icon"></i>
+    // </button>
+
+    // ✅ パスワード表示/非表示の切り替え
     document.getElementById('toggle-password').addEventListener('click', function() {
       const passwordInput = document.getElementById('password');
       const eyeIcon = document.getElementById('eye-icon');
       
       if (passwordInput.type === 'password') {
+        // type="text" に変換
         passwordInput.type = 'text';
         eyeIcon.classList.remove('fa-eye');
-        eyeIcon.classList.add('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye-slash'); // スラッシュありの眼にする
       } else {
+        // type="password" に変換
         passwordInput.type = 'password';
         eyeIcon.classList.remove('fa-eye-slash');
         eyeIcon.classList.add('fa-eye');

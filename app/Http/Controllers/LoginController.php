@@ -5,13 +5,14 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
+
 class LoginController extends Controller {
   // アクションを定義
   public function index() {
     return view("login.index");
   }
 
-  // フォーム送信時に発火
+  // ログイン
   public function login(Request $request) {
     // dd($request->all());
     // ✅ バリデーションを行う
@@ -27,7 +28,7 @@ class LoginController extends Controller {
 
     // ✅ 入力したemail、passwordを、MySQLのデータと照合して正しければログイン状態にする
     if(Auth::attempt($validated)) {
-      return "ログイン成功";
+      return redirect()->route("dashboard");
     } else {
       // ログイン失敗時
       // back → 前の画面に戻す
@@ -37,7 +38,12 @@ class LoginController extends Controller {
         "login" => "メールアドレスまたはパスワードが正しくありません。",
       ]);
     }
+  }
 
+  // ✅ ログアウト
+  public function logout() {
+    Auth::logout();
+    return redirect()->route("login.index"); // login.login → web.phpに書いたname
 
   }
 
